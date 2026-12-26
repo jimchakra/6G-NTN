@@ -189,7 +189,7 @@ table td, table th {
 <div class="hdr">
   <div>
     <div class="hdr-title">Ka-Band GNSS-Free Acquisition · M1–M5 Framework</div>
-    <div class="hdr-sub">Kuiper 3-shell · CW collision sim · Proprietary sync design · Session findings Aug 2026</div>
+    <div class="hdr-sub">Kuiper 3-shell · CW collision sim · Custom sync design · Session findings Aug 2026</div>
   </div>
   <div class="badge">PNT / ACQUISITION</div>
 </div>
@@ -210,7 +210,7 @@ table td, table th {
   <input type="range" id="alt" min="400" max="1200" value="590" step="10" oninput="render()">
   <div class="row" style="margin-top:5px"><label>Min elevation (°)</label><span class="val" id="v-el">25</span></div>
   <input type="range" id="el" min="10" max="45" value="25" step="5" oninput="render()">
-  <div class="note-box" id="const-note">3 shells: 590/610/630km · 3,236 sats · Ka-band proprietary waveform</div>
+  <div class="note-box" id="const-note">3 shells: 590/610/630km · 3,236 sats · Ka-band waveform</div>
 </div>
 
 <div class="sec">
@@ -422,7 +422,7 @@ function onConst(){
   if(k==='kuiper'){
     document.getElementById('alt').value=590;
     document.getElementById('v-alt').textContent=590;
-    document.getElementById('const-note').textContent='3 shells: 590/610/630km · 3,236 sats · Ka-band proprietary waveform';
+    document.getElementById('const-note').textContent='3 shells: 590/610/630km · 3,236 sats · Ka-band waveform';
   } else {
     document.getElementById('alt').value=550;
     document.getElementById('v-alt').textContent=550;
@@ -1212,7 +1212,7 @@ function renderOverhead(r){
 
   document.getElementById('oh-insight').innerHTML=
     `<b>3GPP Rel-20 context:</b> Active study item on GNSS-resilient NTN (targeted March 2027) — `+
-    `but at L-band/FR1/IoT level. Kuiper's Ka-band proprietary waveform is ahead of standardisation. `+
+    `but at L-band/FR1/IoT level. Kuiper's Ka-band waveform is ahead of standardisation. `+
     `Overhead concern confirmed in academic literature (arxiv 2305.12259) — solution not yet standardised.<br><br>`+
     `<b>The DPD/MCS and PNT priorities share the same PTRS.</b> PTRS for 256-QAM phase coherence `+
     `is already the signal infrastructure needed for carrier-phase ranging — sub-metre PNT is a `+

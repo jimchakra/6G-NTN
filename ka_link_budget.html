@@ -210,7 +210,7 @@ select{background:#eef2fa;color:var(--text);border:1px solid var(--border);
     </select>
   </div>
   <div style="font-size:9px;color:#4a5568;margin:4px 0 8px;line-height:1.5" id="preset-note">
-    Kuiper: 590/610/630km shells, 3,236 sats. Sat antenna: ~5m² panel est.
+    Kuiper: 590/610/630km shells, 3,236 sats. Sat antenna: assumed 5 m² panel (generic model, not a disclosed design).
     Terminal 1Gbps: 50.5×77.8cm dual array (confirmed DSEI 2025).
   </div>
   <div class="sec-label" style="margin-top:4px">Orbit & Geometry</div>
@@ -245,7 +245,7 @@ select{background:#eef2fa;color:var(--text);border:1px solid var(--border);
   <div class="row" style="margin-bottom:6px">
     <select id="array-preset" onchange="applyArrayPreset()" style="width:100%">
       <option value="custom">Custom</option>
-      <option value="kuiper_sat" selected>Kuiper sat (est. ~2048 elem, 5m² panel)</option>
+      <option value="kuiper_sat" selected>Generic LEO sat (assumed 2048 elem, 5 m² panel)</option>
       <option value="starlink_v2_sat">Starlink V2 Mini sat (est. ~3000 elem, 11m² panel)</option>
       <option value="starlink_v3_sat">Starlink V3 sat (est. ~8000 elem, 35m² est.)</option>
     </select>
@@ -271,7 +271,7 @@ select{background:#eef2fa;color:var(--text);border:1px solid var(--border);
     </div>
     <div class="dpd-card" id="dc-shaper" onclick="setDPD('shaper')">
       <div class="cn">Shaper / PAPR</div>
-      <div class="cd">Clip+filter pre-PA. 2022 Kuiper approach. Zero feedback HW.</div>
+      <div class="cd">Clip+filter pre-PA. Zero feedback HW.</div>
     </div>
     <div class="dpd-card" id="dc-ota" onclick="setDPD('ota')">
       <div class="cn">OTA single-model</div>

@@ -384,7 +384,7 @@ canvas{border:1px solid var(--bd);border-radius:4px;background:#fff;display:bloc
       CW moves only ~5Hz during a 100ms integration window at S-band — well within the 10Hz FFT bin.
       Combined with SCS=15kHz CP of 4.8µs (vs 2.4µs at Ka), S-band CW-aided DRX sleep cycles
       can reach 30–120s — approaching terrestrial eDRX performance without any additional waveform overhead.
-      <b>Patent Claim Sets B and C apply directly and are stronger at S-band than Ka-band.</b>
+      <b></b>
     </div>
   </div>
 </div>
@@ -515,10 +515,8 @@ canvas{border:1px solid var(--bd);border-radius:4px;background:#fff;display:bloc
     <b>Methodology:</b> rule-based = O(N&sup2;) pairwise frequency-reuse checks (~30 cycles/check)
     + O(N<sup>1.5</sup>) power-allocation iterations (~50 cycles/iter), at 1.2GHz &mdash;
     same baseline clock used throughout this analysis. NN-based = Transformer+MLP forward pass,
-    cross-beam attention + per-beam allocation head, calibrated against a real measured result
-    from an equivalent terrestrial scheduler architecture at N=32 (~26&mu;s), which this estimate
-    reproduces almost exactly &mdash; a useful cross-check on the NN-side numbers.
-    Rule-based figures are order-of-magnitude engineering estimates, not measured on real silicon.
+    cross-beam attention + per-beam allocation head, estimated from operation counts.
+    All figures are order-of-magnitude engineering estimates, not measured on real silicon.
     </div>
   </div>
 </div>

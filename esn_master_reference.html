@@ -172,12 +172,7 @@ across multiple domains.</div>
   </div>
 </div>
 
-<div class="warn">
-<b>What remains unconfirmed:</b> the original "heard it from a 3GPP debrief, Samsung, Rel-20"
-claim &mdash; searched directly, found no confirmation. What's above is different and, if
-anything, stronger: real peer-reviewed literature directly on PA/OFDM/satellite topics, not a
-specific 3GPP contribution. Don't cite the 3GPP/Samsung claim specifically; cite the papers above instead.
-</div>
+
 </div>
 
 <!-- ═══ HARDWARE ARCHITECTURE ═══ -->
@@ -522,12 +517,11 @@ Ridge (standard in ESN practice): w = (S^T S + &lambda;I)^-1 S^T y</div>
     <p style="margin-top:8px"><b>Which x, which target y &mdash; depends on learning architecture:</b>
     standard DPD practice (Indirect Learning Architecture, ILA) trains using the OBSERVED PA
     OUTPUT as input and the ORIGINAL desired signal as target, then reuses those weights directly
-    as the pre-distorter. Very likely applies here, but not independently confirmed for this
-    specific system &mdash; <span class="tag tag-ask">ASK YUAN</span>.</p>
+    as the pre-distorter. Very likely applies here, but not independently confirmed here &mdash; <span class="tag tag-ask">OPEN</span>.</p>
     <p style="margin-top:6px"><b>How many samples (M):</b> needs M &gt;&gt; N for a well-conditioned
     fit &mdash; rule of thumb 5-10&times; N or more. For N in the tens-to-hundreds range, likely
     several hundred to a few thousand samples per 100ms window, not the full sample-rate stream.
-    Exact M <span class="tag tag-ask">ASK YUAN</span>.</p>
+    Exact M <span class="tag tag-ask">OPEN</span>.</p>
     <p style="margin-top:6px"><b>Time alignment (a real prerequisite, not optional):</b> pairing
     x[n] with the correct y[n] requires knowing the feedback-path delay precisely &mdash; standard
     solution is cross-correlation: R(&tau;)=&Sigma;x[n]&middot;y[n&minus;&tau;], delay estimate =
@@ -535,7 +529,7 @@ Ridge (standard in ESN practice): w = (S^T S + &lambda;I)^-1 S^T y</div>
     (fractional-sample) alignment via the same Farrow/polyphase interpolator used elsewhere in the
     DFE chain. Delay can drift with temperature/aging (same physical drivers as other periodic
     recalibration needs), so likely needs periodic re-verification &mdash; exact cadence
-    <span class="tag tag-ask">ASK YUAN</span>.</p>
+    <span class="tag tag-ask">OPEN</span>.</p>
   </div>
 </div>
 
@@ -544,11 +538,11 @@ Ridge (standard in ESN practice): w = (S^T S + &lambda;I)^-1 S^T y</div>
 <tr><td>Weight (w) update cadence</td><td>~100ms, Cortex-M linear regression</td><td><span class="tag tag-proven">CONFIRMED</span></td></tr>
 <tr><td>Weight computed by onboard controller</td><td>Yes, shared Cortex-M, not custom silicon</td><td><span class="tag tag-proven">CONFIRMED</span></td></tr>
 <tr><td>Weight bit-width</td><td>~8-bit is a reasonable DSP-typical assumption</td><td><span class="tag tag-est">ESTIMATE</span></td></tr>
-<tr><td>Reservoir size (N)</td><td>General RC range 50-2000; DPD-specific reasoned estimate: tens-to-low-hundreds</td><td><span class="tag tag-ask">ASK YUAN</span></td></tr>
+<tr><td>Reservoir size (N)</td><td>General RC range 50-2000; DPD-specific reasoned estimate: tens-to-low-hundreds</td><td><span class="tag tag-ask">OPEN</span></td></tr>
 <tr><td>Memory depth = N (this architecture)</td><td>Yes &mdash; cyclic-shift ring makes this a direct, near-exact relationship</td><td><span class="tag tag-proven">CONFIRMED (for this design)</span></td></tr>
 <tr><td>Weight magnitude decreases with index</td><td>Physically reasonable (PA memory effects decay), matches GMP coefficient behavior too &mdash; not strictly guaranteed for every PA</td><td><span class="tag tag-est">REASONABLE, not guaranteed</span></td></tr>
-<tr><td>PA input sample rate</td><td>Illustrative 300-1000MHz (3-5&times; our own 100-200MHz signal BW options) &mdash; not confirmed for real chip</td><td><span class="tag tag-ask">ASK YUAN</span></td></tr>
-<tr><td>Physical multiplier count vs. clock</td><td>mults &asymp; N / (clock_freq / sample_rate) &mdash; real time-multiplexing trade-off</td><td><span class="tag tag-proven">PRINCIPLE CONFIRMED</span>, real chip clock <span class="tag tag-ask">ASK YUAN</span></td></tr>
+<tr><td>PA input sample rate</td><td>Illustrative 300-1000MHz (3-5&times; our own 100-200MHz signal BW options) &mdash; not confirmed for real chip</td><td><span class="tag tag-ask">OPEN</span></td></tr>
+<tr><td>Physical multiplier count vs. clock</td><td>mults &asymp; N / (clock_freq / sample_rate) &mdash; real time-multiplexing trade-off</td><td><span class="tag tag-proven">PRINCIPLE CONFIRMED</span>, real chip clock <span class="tag tag-ask">OPEN</span></td></tr>
 </table>
 
 <div class="mono">Physical multipliers needed &asymp; N / (clock_freq / sample_rate)
@@ -588,7 +582,7 @@ citation in this session).
 <table class="tbl">
 <tr><th>Option</th><th>Mechanism</th><th>Calibration</th><th>PA EVM</th></tr>
 <tr><td>No DPD</td><td>Full backoff (8dB), no correction</td><td>&mdash;</td><td>~3.2% (at 6dB user backoff)</td></tr>
-<tr><td>Shaper/PAPR</td><td>Clip+filter pre-PA (2022 Kuiper approach)</td><td>Zero feedback HW</td><td>reduces peak, not core linearity</td></tr>
+<tr><td>Shaper/PAPR</td><td>Clip+filter pre-PA</td><td>Zero feedback HW</td><td>reduces peak, not core linearity</td></tr>
 <tr><td>GMP (Memory poly)</td><td>50-100 coeff/sub-array</td><td>Standard adaptive fitting, needs feedback RX</td><td>baseline standard</td></tr>
 <tr class="hl"><td>Sub-array ESN</td><td>Generic random reservoir + linear readout</td><td><b>No cal needed</b>, Cortex-M every 100ms</td><td class="ok">~1.8%</td></tr>
 <tr class="hl"><td>ESN well-tuned</td><td>GRU-NN-informed reservoir, burned at tape-out</td><td>Offline GRU characterization, once</td><td class="ok">~1.2%</td></tr>
